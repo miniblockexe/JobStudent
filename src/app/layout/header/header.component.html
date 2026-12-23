@@ -1,0 +1,14 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button [attr.aria-label]="'openMenu' | translate" />
+    </ion-buttons>
+    <ion-title>{{ title() | translate }}</ion-title>
+    <ion-buttons slot="end">
+      <app-lang-toggle />
+      <ion-button routerLink="/account" [attr.aria-label]="'account' | translate">
+        <ion-icon slot="icon-only" [icon]="accountIcon" />
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>

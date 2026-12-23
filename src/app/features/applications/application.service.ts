@@ -17,6 +17,7 @@ import {
 import { firebaseErrorMessage } from '../../core/firebase-error';
 import { Application, CvSnapshot } from '../../models/application.model';
 import { Job } from '../../models/job.model';
+import { toStudentProfile } from '../../models/user.model';
 import { ToastService } from '../../shared/toast/toast.service';
 
 @Service()
@@ -99,11 +100,11 @@ export class ApplicationService {
         const job = (await transaction.get(jobRef)).data();
         const current = (await transaction.get(this.ref(application.id))).data();
         if (!job || current?.['status'] !== expected) {
-          return 'Đơn đã thay đổi. Hãy tải lại trang.';
+          return 'applicationChanged';
         }
         const count = (job['acceptedCount'] ?? 0) + step;
         if (count > job['quantity']) {
-          return 'Tin đã đủ người.';
+          return 'jobFullError';
         }
         transaction.update(jobRef, { acceptedCount: count });
         transaction.update(this.ref(application.id), { status, message });
@@ -162,7 +163,7 @@ export function toApplication(id: string, data: DocumentData): Application {
     jobTitle: data['jobTitle'],
     companyName: data['companyName'] ?? '',
     contactPhone: data['contactPhone'] ?? '',
-    cv: data['cv'],
+    cv: { ...toStudentProfile(data['cv'] ?? {}), email: data['cv']?.['email'] ?? '' },
     status: data['status'],
     message: data['message'] ?? '',
     createdAt: data['createdAt']?.toDate() ?? new Date(),

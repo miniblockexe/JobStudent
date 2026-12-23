@@ -3,9 +3,9 @@ import { StudentProfile } from './user.model';
 export type ApplicationStatus = 'pending' | 'accepted' | 'rejected';
 
 export const STATUS_LABELS: Record<ApplicationStatus, string> = {
-  pending: 'Đang chờ',
-  accepted: 'Được nhận',
-  rejected: 'Bị từ chối',
+  pending: 'statusPending',
+  accepted: 'statusAccepted',
+  rejected: 'statusRejected',
 };
 
 /** Bản chụp CV tại lúc nộp. */
@@ -28,11 +28,15 @@ export interface Application {
   createdAt: Date;
 }
 
-/** Đủ để nộp: có họ tên, sđt và ít nhất một trong kỹ năng, kinh nghiệm, link CV. */
+/** Đủ để nộp: có họ tên, sđt và ít nhất một trong kỹ năng, kinh nghiệm, học vấn, dự án, link CV. */
 export function isProfileReady(profile: StudentProfile): boolean {
   return Boolean(
     profile.fullName.trim() &&
       profile.phone.trim() &&
-      (profile.skills.length || profile.experience.trim() || profile.cvUrl),
+      (profile.skills.length ||
+        profile.experience.trim() ||
+        profile.education.length ||
+        profile.projects.length ||
+        profile.cvUrl),
   );
 }
